@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Runepixels - Players</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        .header {
+            background-color: #1a1a1a;
+            padding: 12px 20px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-input {
+            background-color: #2a2a2a;
+            border: 1px solid #404040;
+            border-radius: 20px;
+            padding: 8px 40px 8px 16px;
+            color: #ffffff;
+            width: 300px;
+            font-size: 14px;
+        }
+
+        .search-input::placeholder {
+            color: #888;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #00ff88;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .user-menu {
+            background-color: #2a2a2a;
+            border: 1px solid #404040;
+            border-radius: 20px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 60px;
+            width: 60px;
+            height: calc(100vh - 60px);
+            background-color: #2a2a2a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            gap: 16px;
+        }
+
+        .sidebar-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #404040;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 18px;
+        }
+
+        .sidebar-icon:hover {
+            background-color: #00ff88;
+            color: #000;
+        }
+
+        .sidebar-icon.active {
+            background-color: #00ff88;
+            color: #000;
+        }
+
+        .main-container {
+            margin-left: 60px;
+            padding: 40px;
+            min-height: calc(100vh - 60px);
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .page-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #888;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .filter-tab {
+            background-color: #2a2a2a;
+            border: 1px solid #404040;
+            border-radius: 8px;
+            padding: 8px 16px;
+            color: #888;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .filter-tab.active {
+            background-color: #404040;
+            color: #ffffff;
+        }
+
+        .filter-tab:hover {
+            background-color: #404040;
+            color: #ffffff;
+        }
+
+        .skills-filter {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .skill-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #2a2a2a;
+            border: 1px solid #404040;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .skill-icon:hover {
+            border-color: #00ff88;
+        }
+
+        .leaderboards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .leaderboard-card {
+            background-color: #2a2a2a;
+            border-radius: 12px;
+            border: 1px solid #404040;
+            overflow: hidden;
+        }
+
+        .leaderboard-header {
+            padding: 20px;
+            border-bottom: 1px solid #404040;
+        }
+
+        .period-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .period-title.today { color: #00ff88; }
+        .period-title.week { color: #ffa500; }
+        .period-title.month { color: #ff6b6b; }
+
+        .period-stats {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .period-stats div {
+            margin-bottom: 4px;
+        }
+
+        .stat-highlight {
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        .leaderboard-search {
+            padding: 16px 20px;
+            border-bottom: 1px solid #404040;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-input-small {
+            background-color: #1a1a1a;
+            border: 1px solid #404040;
+            border-radius: 6px;
+            padding: 6px 12px;
+            color: #ffffff;
+            font-size: 12px;
+            flex: 1;
+        }
+
+        .search-btn-small {
+            background: #404040;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 10px;
+            cursor: pointer;
+            color: #ffffff;
+        }
+
+        .search-btn-small.today { background: #00ff88; color: #000; }
+        .search-btn-small.week { background: #ffa500; color: #000; }
+        .search-btn-small.month { background: #ff6b6b; color: #000; }
+
+        .leaderboard-list {
+            padding: 0;
+        }
+
+        .player-row {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            border-bottom: 1px solid #333;
+            transition: background-color 0.2s;
+        }
+
+        .player-row:hover {
+            background-color: #333;
+        }
+
+        .player-rank {
+            width: 24px;
+            font-size: 14px;
+            color: #888;
+            text-align: center;
+        }
+
+        .player-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            margin: 0 12px;
+            background: linear-gradient(135deg, #00ff88, #00cc6a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .player-name {
+            flex: 1;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .player-xp {
+            font-size: 14px;
+            color: #888;
+            font-family: monospace;
+        }
+
+        .dropdown-button {
+            background-color: #404040;
+            border: 1px solid #555;
+            border-radius: 8px;
+            padding: 8px 16px;
+            color: #ffffff;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            padding: 16px 20px;
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+        }
+
+        .footer-link {
+            color: #888;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .footer-link:hover {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <a href="/"><div class="logo-icon">R</div></a>
+        </div>
+        <div class="header-right">
+            <div class="user-menu">
+                <i class="fas fa-bell"></i>
+                <span>30</span>
+            </div>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder='Player, "clan or ""group Ironman'>
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="sidebar">
+        <div class="sidebar-icon"><a href="/players"><i class="fas fa-volume-up"></i></a></div>
+        <div class="sidebar-icon"><a href="/skill-hub"><i class="fas fa-pause"></i></a></div>
+    </nav>
+
+    <main class="main-container">
+        <div class="page-header">
+            <div class="page-icon"><i class="fas fa-users"></i></div>
+            <h1 class="page-title">Players</h1>
+        </div>
+
+        <div class="filter-tabs">
+            <div class="filter-tab">XP</div>
+            <div class="filter-tab">Double XP</div>
+            <div class="filter-tab active">All</div>
+            <div class="filter-tab">Mains</div>
+            <div class="filter-tab">Ironman</div>
+            <div class="filter-tab">Hardcore Ironman</div>
+            <div class="filter-tab">Ironman *</div>
+            <div class="dropdown-button">
+                <i class="fas fa-filter"></i>
+                All
+            </div>
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Player name...">
+                <button class="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <div class="skills-filter">
+            <div class="skill-icon">⚔️</div>
+            <div class="skill-icon">🛡️</div>
+            <div class="skill-icon">🏹</div>
+            <div class="skill-icon">🔮</div>
+            <div class="skill-icon">❤️</div>
+            <div class="skill-icon">🙏</div>
+            <div class="skill-icon">💪</div>
+            <div class="skill-icon">🏃</div>
+            <div class="skill-icon">⭐</div>
+            <div class="skill-icon">🎯</div>
+            <div class="skill-icon">🔥</div>
+            <div class="skill-icon">🌿</div>
+            <div class="skill-icon">🎣</div>
+            <div class="skill-icon">🗡️</div>
+            <div class="skill-icon">🔨</div>
+            <div class="skill-icon">🏹</div>
+            <div class="skill-icon">⚡</div>
+            <div class="skill-icon">🧙</div>
+            <div class="skill-icon">🏃‍♂️</div>
+            <div class="skill-icon">🔧</div>
+            <div class="skill-icon">🌾</div>
+            <div class="skill-icon">🏺</div>
+            <div class="skill-icon">🏗️</div>
+        </div>
+
+        <div class="leaderboards">
+            <div class="leaderboard-card">
+                <div class="leaderboard-header">
+                    <div class="period-title today">Today</div>
+                    <div class="period-stats">
+                        <div>Total players earned experience: <span class="stat-highlight">28 011</span></div>
+                        <div>Experience earned: <span class="stat-highlight">34 125 138 089</span></div>
+                    </div>
+                </div>
+                <div class="leaderboard-search">
+                    <div class="search-box">
+                        <span>?</span>
+                        <input type="text" class="search-input-small" placeholder="Search player">
+                        <button class="search-btn-small today"><i class="fas fa-search"></i></button>
+                        <span>~</span>
+                    </div>
+                </div>
+                <div class="leaderboard-list">
+                    <div class="player-row">
+                        <div class="player-rank">1</div>
+                        <div class="player-avatar">R</div>
+                        <div class="player-name">Runtree</div>
+                        <div class="player-xp">101 240 233</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">2</div>
+                        <div class="player-avatar">N</div>
+                        <div class="player-name">No One Cares</div>
+                        <div class="player-xp">51 319 538</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">3</div>
+                        <div class="player-avatar">W</div>
+                        <div class="player-name">Waff Eezy</div>
+                        <div class="player-xp">47 177 251</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">4</div>
+                        <div class="player-avatar">S</div>
+                        <div class="player-name">Spacebarrer</div>
+                        <div class="player-xp">39 581 001</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">5</div>
+                        <div class="player-avatar">I</div>
+                        <div class="player-name">Itskruxy</div>
+                        <div class="player-xp">34 958 152</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">6</div>
+                        <div class="player-avatar">S</div>
+                        <div class="player-name">Saerdqa97</div>
+                        <div class="player-xp">34 782 820</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">7</div>
+                        <div class="player-avatar">S</div>
+                        <div class="player-name">Sonja</div>
+                        <div class="player-xp">34 716 437</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">8</div>
+                        <div class="player-avatar">T</div>
+                        <div class="player-name">T A N K Pker</div>
+                        <div class="player-xp">32 005 600</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">9</div>
+                        <div class="player-avatar">L</div>
+                        <div class="player-name">Life of Lust</div>
+                        <div class="player-xp">31 233 791</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="leaderboard-card">
+                <div class="leaderboard-header">
+                    <div class="period-title week">Week</div>
+                    <div class="period-stats">
+                        <div>Total players earned experience: <span class="stat-highlight">41 742</span></div>
+                        <div>Experience earned: <span class="stat-highlight">112 713 020 060</span></div>
+                    </div>
+                </div>
+                <div class="leaderboard-search">
+                    <div class="search-box">
+                        <span>?</span>
+                        <input type="text" class="search-input-small" placeholder="Search player">
+                        <button class="search-btn-small week"><i class="fas fa-search"></i></button>
+                        <span>~</span>
+                    </div>
+                </div>
+                <div class="leaderboard-list">
+                    <div class="player-row">
+                        <div class="player-rank">1</div>
+                        <div class="player-avatar">M</div>
+                        <div class="player-name">MU7E</div>
+                        <div class="player-xp">115 741 917</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">2</div>
+                        <div class="player-avatar">R</div>
+                        <div class="player-name">Runtree</div>
+                        <div class="player-xp">103 623 927</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">3</div>
+                        <div class="player-avatar">B</div>
+                        <div class="player-name">Bougievonkie</div>
+                        <div class="player-xp">88 355 700</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">4</div>
+                        <div class="player-avatar">M</div>
+                        <div class="player-name">Mr Rebuild</div>
+                        <div class="player-xp">83 491 194</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">5</div>
+                        <div class="player-avatar">M</div>
+                        <div class="player-name">Minnie Minor</div>
+                        <div class="player-xp">77 455 863</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">6</div>
+                        <div class="player-avatar">D</div>
+                        <div class="player-name">Dragaor</div>
+                        <div class="player-xp">75 286 078</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">7</div>
+                        <div class="player-avatar">R</div>
+                        <div class="player-name">Russia pkone</div>
+                        <div class="player-xp">72 121 889</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">8</div>
+                        <div class="player-avatar">C</div>
+                        <div class="player-name">cool w you</div>
+                        <div class="player-xp">69 982 826</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">9</div>
+                        <div class="player-avatar">I</div>
+                        <div class="player-name">Itskruxy</div>
+                        <div class="player-xp">68 454 014</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="leaderboard-card">
+                <div class="leaderboard-header">
+                    <div class="period-title month">Month</div>
+                    <div class="period-stats">
+                        <div>Total players earned experience: <span class="stat-highlight">61 118</span></div>
+                        <div>Experience earned: <span class="stat-highlight">438 373 557 399</span></div>
+                    </div>
+                </div>
+                <div class="leaderboard-search">
+                    <div class="search-box">
+                        <span>?</span>
+                        <input type="text" class="search-input-small" placeholder="Search player">
+                        <button class="search-btn-small month"><i class="fas fa-search"></i></button>
+                        <span>~</span>
+                    </div>
+                </div>
+                <div class="leaderboard-list">
+                    <div class="player-row">
+                        <div class="player-rank">1</div>
+                        <div class="player-avatar">B</div>
+                        <div class="player-name">Bougievonkie</div>
+                        <div class="player-xp">285 918 731</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">2</div>
+                        <div class="player-avatar">E</div>
+                        <div class="player-name">Expeditioner</div>
+                        <div class="player-xp">263 061 763</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">3</div>
+                        <div class="player-avatar">K</div>
+                        <div class="player-name">K G I M</div>
+                        <div class="player-xp">257 398 942</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">4</div>
+                        <div class="player-avatar">M</div>
+                        <div class="player-name">Mr Rebuild</div>
+                        <div class="player-xp">236 380 633</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">5</div>
+                        <div class="player-avatar">E</div>
+                        <div class="player-name">Elyonn</div>
+                        <div class="player-xp">231 539 489</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">6</div>
+                        <div class="player-avatar">H</div>
+                        <div class="player-name">Hi im Taf</div>
+                        <div class="player-xp">227 928 394</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">7</div>
+                        <div class="player-avatar">S</div>
+                        <div class="player-name">Sigilius</div>
+                        <div class="player-xp">217 522 351</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">8</div>
+                        <div class="player-avatar">K</div>
+                        <div class="player-name">KaterBlau</div>
+                        <div class="player-xp">210 098 339</div>
+                    </div>
+                    <div class="player-row">
+                        <div class="player-rank">9</div>
+                        <div class="player-avatar">I</div>
+                        <div class="player-name">IceTech361</div>
+                        <div class="player-xp">209 553 618</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <a href="#" class="footer-link"><i class="fas fa-tools"></i> Support</a>
+        <a href="#" class="footer-link"><i class="fas fa-sync-alt"></i> Tracker reset</a>
+        <a href="#" class="footer-link"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="footer-link"><i class="fas fa-file-alt"></i> Terms & Conditions</a>
+    </footer>
+
+    <script>
+        // Add interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter tab functionality
+            document.querySelectorAll('.filter-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Skill icon hover effects
+            document.querySelectorAll('.skill-icon').forEach(icon => {
+                icon.addEventListener('click', function() {
+                    this.style.borderColor = this.style.borderColor === 'rgb(0, 255, 136)' ? '#404040' : '#00ff88';
+                });
+            });
+
+            // Player row hover effects
+            document.querySelectorAll('.player-row').forEach(row => {
+                row.addEventListener('click', function() {
+                    console.log('Clicked player:', this.querySelector('.player-name').textContent);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
